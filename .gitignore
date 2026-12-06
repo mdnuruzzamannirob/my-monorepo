@@ -19,3 +19,6 @@ out/
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Next.js environment declaration
+next-env.d.ts
