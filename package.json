@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -17,5 +17,8 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.26.0",
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
 }
