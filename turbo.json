@@ -6,8 +6,10 @@
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true,
+      "interruptible": true,
       "passThroughEnv": ["PORT"]
     },
     "typecheck": {

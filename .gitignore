@@ -22,3 +22,8 @@ out/
 
 # Next.js environment declaration
 next-env.d.ts
+
+# Local files
+.agents
+.aws
+.codex
