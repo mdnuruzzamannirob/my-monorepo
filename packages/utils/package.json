@@ -2,14 +2,12 @@
   "name": "@repo/utils",
   "version": "1.0.0",
   "private": true,
-  "description": "",
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix"
   },
   "exports": {
     ".": {
@@ -18,7 +16,9 @@
     }
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "eslint": "catalog:",
     "typescript": "catalog:"
   }
 }

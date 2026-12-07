@@ -11,7 +11,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src vite.config.ts",
+    "lint:fix": "eslint src vite.config.ts --fix"
   },
   "dependencies": {
     "@repo/utils": "workspace:*",
@@ -19,11 +21,14 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "typescript": "catalog:",
     "vite": "^8.4.1"
   }
