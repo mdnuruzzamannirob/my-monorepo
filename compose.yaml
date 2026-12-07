@@ -1,0 +1,55 @@
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      APP_NAME: SHAAJ API
+      DASHBOARD_ORIGIN: http://localhost:8080
+
+    ports:
+      - "127.0.0.1:4000:4000"
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+
+    environment:
+      API_BASE_URL: http://backend:4000
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_APP_NAME: SHAAJ Dashboard
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
