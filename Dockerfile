@@ -30,3 +30,29 @@ USER node
 EXPOSE 4000
 
 CMD ["node", "dist/server.js"]
+
+FROM builder AS frontend-build
+
+ARG NEXT_PUBLIC_APP_NAME="Customer Website"
+
+ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME
+
+RUN pnpm exec turbo run build --filter=@repo/frontend
+
+FROM node:24-bookworm-slim AS frontend
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
+COPY --from=frontend-build --chown=node:node /repo/apps/frontend/.next/standalone/ ./
+
+COPY --from=frontend-build --chown=node:node /repo/apps/frontend/.next/static/ ./apps/frontend/.next/static/
+
+USER node
+
+EXPOSE 3000
+
+CMD ["node", "apps/frontend/server.js"]
