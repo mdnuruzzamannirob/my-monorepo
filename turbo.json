@@ -5,8 +5,11 @@
       "dependsOn": ["^build"],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/packages/typescript-config/*.json"
+        "$TURBO_ROOT$/packages/typescript-config/*.json",
+        ".env",
+        ".env.*"
       ],
+      "env": ["NEXT_PUBLIC_*", "VITE_*"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "dev": {
@@ -14,7 +17,14 @@
       "cache": false,
       "persistent": true,
       "interruptible": true,
-      "passThroughEnv": ["PORT"]
+      "passThroughEnv": [
+        "PORT",
+        "APP_NAME",
+        "DASHBOARD_ORIGIN",
+        "API_BASE_URL",
+        "NEXT_PUBLIC_*",
+        "VITE_*"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^build"],
