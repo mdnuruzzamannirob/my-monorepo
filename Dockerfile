@@ -33,7 +33,7 @@ CMD ["node", "dist/server.js"]
 
 FROM builder AS frontend-build
 
-ARG NEXT_PUBLIC_APP_NAME="Customer Website"
+ARG NEXT_PUBLIC_APP_NAME="SHAAJ Website"
 
 ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME
 
@@ -56,3 +56,21 @@ USER node
 EXPOSE 3000
 
 CMD ["node", "apps/frontend/server.js"]
+
+FROM builder AS dashboard-build
+
+ARG VITE_API_BASE_URL=/api
+ARG VITE_APP_NAME="SHAAJ Dashboard"
+
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+ENV VITE_APP_NAME=$VITE_APP_NAME
+
+RUN pnpm exec turbo run build --filter=@repo/dashboard
+
+FROM nginx:stable-alpine AS dashboard
+
+COPY apps/dashboard/nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=dashboard-build /repo/apps/dashboard/dist/ /usr/share/nginx/html/
+
+EXPOSE 80
